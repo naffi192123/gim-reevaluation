@@ -1,0 +1,32 @@
+# Data, model weights and caches are never committed
+data/*
+!data/README.md
+cache/
+review/
+logs/
+*.npy
+*.npz
+*.zip
+*.svs
+*.pt
+*.pth
+*.bin
+*.safetensors
+
+# Regenerated outputs
+results/figures/
+results/paper/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

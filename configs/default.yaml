@@ -1,0 +1,39 @@
+# Default configuration for all experiments. Paths are relative to the repository root.
+data_dir: data/gim               # control/ and intestinal_metaplasia/ (*.jpg), see data/README.md
+external_dir: data/external      # Colombian GIM cohort patches (Harvard Dataverse doi:10.7910/DVN/NVUCW8)
+cache_dir: cache                  # cached features, predictions and images (git-ignored)
+results_dir: results              # tables, figures, splits, predictions
+
+seeds: [0, 1, 2, 3, 4]            # repeats of 10-fold CV (different fold assignments)
+cv_folds: 10
+inner_folds: 5                    # inner CV for hyper-parameters (nested)
+bootstrap: 2000                   # bootstrap resamples for 95% CIs
+
+# Capture sessions are read from EXIF DateTimeOriginal (see scripts/00_metadata.py).
+session_split: {train: "2025", test: "2023"}   # P2 cross-session; the reverse is also run
+
+# Input modes used for feature extraction
+input:
+  full_size: 224                  # whole image resized (aspect not kept), as in published work
+  tile_scale: 0.5                 # native image downsampled by this factor before tiling
+  tile_size: 224                  # 0.5x, 224 px tiles -> 5 x 4 = 20 tiles per image
+  patch16: true                   # ViSwNeXtNet input: 224 image cut into 16 patches of 56 px
+
+stain_variants: [raw, macenko, reinhard, gray]
+
+# Backbones: ImageNet baselines and pathology foundation models (see src/gimre/backbones.py)
+imagenet_models: [vit_base, convnext_tiny, swin_tiny]
+pathology_models: [phikon, phikon_v2, virchow2, hoptimus0, midnight]
+# Also supported by src/gimre/backbones.py but not used in this study: uni2h, conch, hoptimus1, gigapath
+
+heads:
+  linear_C_grid: [0.0001, 0.001, 0.01, 0.1, 1.0, 10.0]
+  knn_k: 20
+  abmil: {hidden: 128, epochs: 40, lr: 0.0005, weight_decay: 0.0001, dropout: 0.25}
+
+leakage:
+  k_features: 500                 # number of features kept by fixed-k selectors
+  inca: {lam: 1.0e-5, epochs: 10, batch: 32, kmin: 100, kmax: 1000}
+  nested_inca_seeds: [0, 1]       # nested INCA is slow (~12 min per repeat on an RTX 3070)
+
+heatmaps: {n_images: 50, stride: 112, seed: 0}

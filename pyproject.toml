@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gimre"
+version = "1.0.0"
+description = "Re-evaluation of deep learning for gastric intestinal metaplasia detection on H&E images"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Ab Naffi Ahanger", email = "nafee@iust.ac.in"}]
+
+[tool.setuptools.packages.find]
+where = ["src"]
