@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below and this repository."
+title: "gim-reevaluation"
+abstract: >-
+  Code to reproduce our re-evaluation of gastric intestinal metaplasia classifiers:
+  capture-session shortcut and feature-selection leakage audits, a session-aware
+  benchmark of pathology foundation models, and external validation on an
+  independent cohort.
+type: software
+authors:
+  - family-names: Ahanger
+    given-names: Ab Naffi
+    email: nafee@iust.ac.in
+    affiliation: "Department of Computer Sciences, Islamic University of Science and Technology, Kashmir, India"
+repository-code: "https://github.com/naffi192123/gim-reevaluation"
+license: MIT
+version: 1.0.0
+date-released: 2026-12-20
+# doi: 10.5281/zenodo.XXXXXXX   (add after the first Zenodo release)
+preferred-citation:
+  type: article
+  title: >-
+    Shortcut learning, feature-selection leakage and distribution shift in deep
+    learning for gastric intestinal metaplasia: a re-evaluation with pathology
+    foundation models and external validation
+  authors:
+    - family-names: Ahanger
+      given-names: Ab Naffi
+    - family-names: Assad
+      given-names: Assif
+    - family-names: Macha
+      given-names: Muzafar Ahmad
+    - family-names: Bhat
+      given-names: Muzafar Rasool
+  journal: "TBD"
+  year: 2026
+  # volume, issue, pages and doi to be added on publication
