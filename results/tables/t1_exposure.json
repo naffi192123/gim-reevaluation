@@ -1,0 +1,6 @@
+{
+ "exposure_2025_control_median_ms": 2.5,
+ "exposure_2025_IM_median_ms": 6.25,
+ "mannwhitney_p": 0.1535399036564934,
+ "n_with_background_tiles": 910
+}
